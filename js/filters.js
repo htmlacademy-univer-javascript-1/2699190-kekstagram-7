@@ -14,13 +14,14 @@ const filtersForm = filtersBlock.querySelector('.img-filters__form');
 
 const getRandomPictures = (pictures) => {
   const shuffledPictures = pictures.slice();
+  const count = Math.min(RANDOM_PICTURES_COUNT, shuffledPictures.length);
 
-  for (let i = shuffledPictures.length - 1; i > 0; i--) {
-    const j = getRandomInteger(0, i);
+  for (let i = 0; i < count; i++) {
+    const j = getRandomInteger(i, shuffledPictures.length - 1);
     [shuffledPictures[i], shuffledPictures[j]] = [shuffledPictures[j], shuffledPictures[i]];
   }
 
-  return shuffledPictures.slice(0, RANDOM_PICTURES_COUNT);
+  return shuffledPictures.slice(0, count);
 };
 
 const compareByComments = (pictureA, pictureB) => pictureB.comments.length - pictureA.comments.length;
