@@ -1,6 +1,6 @@
 const DEFAULT_EFFECT = 'none';
 
-const Effects = {
+const effectToSettings = {
   none: {min: 0, max: 100, step: 1},
   chrome: {filter: 'grayscale', min: 0, max: 1, step: 0.1, unit: ''},
   sepia: {filter: 'sepia', min: 0, max: 1, step: 0.1, unit: ''},
@@ -19,11 +19,11 @@ let currentEffect = DEFAULT_EFFECT;
 
 noUiSlider.create(slider, {
   range: {
-    min: Effects.none.min,
-    max: Effects.none.max,
+    min: effectToSettings.none.min,
+    max: effectToSettings.none.max,
   },
-  start: Effects.none.max,
-  step: Effects.none.step,
+  start: effectToSettings.none.max,
+  step: effectToSettings.none.step,
   connect: 'lower',
   format: {
     to: (value) => (Number.isInteger(value) ? value.toFixed(0) : value.toFixed(1)),
@@ -38,7 +38,7 @@ const applyEffectLevel = (level) => {
     return;
   }
 
-  const {filter, unit} = Effects[currentEffect];
+  const {filter, unit} = effectToSettings[currentEffect];
   previewImage.style.filter = `${filter}(${level}${unit})`;
   effectLevelField.value = level;
 };
@@ -49,7 +49,7 @@ slider.noUiSlider.on('update', () => {
 
 const setEffect = (effect) => {
   currentEffect = effect;
-  const {min, max, step} = Effects[effect];
+  const {min, max, step} = effectToSettings[effect];
 
   effectLevelContainer.classList.toggle('hidden', effect === DEFAULT_EFFECT);
   slider.noUiSlider.updateOptions({

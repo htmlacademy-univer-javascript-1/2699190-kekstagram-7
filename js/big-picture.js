@@ -14,7 +14,7 @@ const commentsLoader = bigPicture.querySelector('.comments-loader');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
 let currentComments = [];
-let shownComments = 0;
+let shownCommentsTotal = 0;
 
 const createComment = ({avatar, name, message}) => {
   const comment = commentTemplate.cloneNode(true);
@@ -28,7 +28,7 @@ const createComment = ({avatar, name, message}) => {
 };
 
 const renderNextComments = () => {
-  const nextComments = currentComments.slice(shownComments, shownComments + COMMENTS_PORTION);
+  const nextComments = currentComments.slice(shownCommentsTotal, shownCommentsTotal + COMMENTS_PORTION);
   const fragment = document.createDocumentFragment();
 
   nextComments.forEach((comment) => {
@@ -36,9 +36,9 @@ const renderNextComments = () => {
   });
 
   commentsList.append(fragment);
-  shownComments += nextComments.length;
-  shownCommentsCount.textContent = shownComments;
-  commentsLoader.classList.toggle('hidden', shownComments >= currentComments.length);
+  shownCommentsTotal += nextComments.length;
+  shownCommentsCount.textContent = shownCommentsTotal;
+  commentsLoader.classList.toggle('hidden', shownCommentsTotal >= currentComments.length);
 };
 
 const onDocumentKeydown = (evt) => {
@@ -62,7 +62,7 @@ const openBigPicture = ({url, likes, comments, description}) => {
   caption.textContent = description;
 
   currentComments = comments;
-  shownComments = 0;
+  shownCommentsTotal = 0;
   commentsList.replaceChildren();
   renderNextComments();
 
